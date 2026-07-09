@@ -71,6 +71,7 @@
       <option value="SENSEX">SENSEX</option>
     </select>
     <input type="url" id="backendUrl" placeholder="https://your-backend.onrender.com" style="flex:1;min-width:150px;">
+    <button class="btn" id="refreshBtn">Refresh</button>
   </div>
   <div class="meta" id="metaLine">Enter your Gamma X backend URL to start.</div>
 </div>
@@ -120,7 +121,7 @@ function urlBase64ToUint8Array(base64String) {
 function loadBackend(){ return localStorage.getItem('gx_backend_url') || ''; }
 function saveBackend(v){ localStorage.setItem('gx_backend_url', v); }
 $('backendUrl').value = loadBackend();
-$('backendUrl').addEventListener('change', e => saveBackend(e.target.value.trim()));
+$('backendUrl').addEventListener('change', e => { saveBackend(e.target.value.trim()); refreshSignal(); });
 
 let swReg = null;
 let lastSignalKey = null;
@@ -213,6 +214,7 @@ async function refreshSignal(){
 
 $('enableBtn').addEventListener('click', enableAlerts);
 $('idxSelect').addEventListener('change', refreshSignal);
+$('refreshBtn').addEventListener('click', refreshSignal);
 
 initServiceWorker();
 if (loadBackend()) refreshSignal();
